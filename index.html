@@ -48,11 +48,7 @@
       "closes": "21:00"
     }
   ],
-  "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "4.97",
-    "reviewCount": "412"
-  }
+  "_TODO_aggregateRating": "После сбора реальных отзывов (Яндекс/2ГИС) подставить ratingValue и reviewCount по фактическим данным. До этого блок aggregateRating НЕ публиковать — Google штрафует за фейк."
 }
 </script>
 
@@ -123,22 +119,6 @@
     mix-blend-mode: overlay;
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
-
-  /* Hero road анимации */
-  @keyframes road {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-160px); }
-  }
-  .road-lines { animation: road 1.2s linear infinite; }
-
-  @keyframes wheel { 0% { transform: rotate(0); } 100% { transform: rotate(-360deg); } }
-  .wheel { animation: wheel 0.7s linear infinite; transform-origin: center; transform-box: fill-box; }
-
-  @keyframes carBob {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-2px); }
-  }
-  .car-bob { animation: carBob 1.4s ease-in-out infinite; }
 
   @keyframes headlightPulse {
     0%, 100% { opacity: 0.7; }
@@ -295,6 +275,44 @@
   details > summary { list-style: none; cursor: pointer; }
   details > summary::-webkit-details-marker { display: none; }
 
+  /* Калькулятор */
+  .calc-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 14px;
+    border: 1px solid #27272a;
+    background: #131316;
+    color: #a1a1aa;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    user-select: none;
+  }
+  .calc-chip:hover { color: #fafafa; border-color: #3f3f46; }
+  .calc-chip.is-active { background: rgba(194,65,12,0.12); border-color: #c2410c; color: #fafafa; }
+  .calc-chip input { position: absolute; opacity: 0; pointer-events: none; }
+  @keyframes pulseGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(194,65,12,0.0); } 50% { box-shadow: 0 0 0 6px rgba(194,65,12,0.12); } }
+  .calc-result.in { animation: pulseGlow 1.6s ease-out 1; }
+
+  /* FAQ-аккордеон */
+  .faq-item { transition: border-color 0.25s ease, background 0.25s ease; }
+  .faq-item[open] { border-color: #c2410c; background: rgba(194,65,12,0.04); }
+  .faq-item summary .faq-icon { transition: transform 0.3s cubic-bezier(0.2, 0.6, 0.2, 1); }
+  .faq-item[open] summary .faq-icon { transform: rotate(45deg); }
+  .faq-item .faq-body {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, opacity 0.3s ease, padding 0.3s ease;
+  }
+  .faq-item[open] .faq-body {
+    max-height: 400px;
+    opacity: 1;
+  }
+
   ::selection { background: #c2410c; color: #fafafa; }
 
   /* Mark II photo — лёгкая киношная коррекция */
@@ -305,6 +323,39 @@
   .mark2-frame:hover .mark2-photo {
     filter: contrast(1.12) saturate(1.25) brightness(1);
   }
+
+  /* Sticky mobile CTA */
+  .mobile-cta {
+    position: fixed;
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    z-index: 45;
+    display: flex;
+    gap: 8px;
+    transform: translateY(140%);
+    transition: transform 0.4s cubic-bezier(0.2, 0.6, 0.2, 1);
+    pointer-events: none;
+  }
+  .mobile-cta.in { transform: translateY(0); pointer-events: auto; }
+  .mobile-cta a {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 10px 30px -10px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.05);
+    transition: transform 0.15s ease;
+  }
+  .mobile-cta a:active { transform: translateY(1px) scale(0.985); }
+  .mobile-cta .cta-call { background: #c2410c; color: #fafafa; }
+  .mobile-cta .cta-wa { background: rgba(19,19,22,0.92); color: #fafafa; border: 1px solid #27272a; }
+  @media (min-width: 768px) { .mobile-cta { display: none; } }
 
   /* Reduce motion */
   @media (prefers-reduced-motion: reduce) {
@@ -336,6 +387,7 @@
       <a href="#cases" class="hover:text-ink transition">До / После</a>
       <a href="#reviews" class="hover:text-ink transition">Отзывы</a>
       <a href="#prices" class="hover:text-ink transition">Цены</a>
+      <a href="#faq" class="hover:text-ink transition">FAQ</a>
     </nav>
     <div class="flex items-center gap-2">
       <a href="tel:+74951234567" class="btn-tactile inline-flex items-center gap-2 text-[13px] font-semibold border border-line2 hover:border-accent hover:text-accent text-ink rounded-md px-3.5 py-2">
@@ -360,6 +412,7 @@
       <a href="#cases" class="py-3 border-b border-line/60 text-muted hover:text-ink transition" data-mobile-link>До / После</a>
       <a href="#reviews" class="py-3 border-b border-line/60 text-muted hover:text-ink transition" data-mobile-link>Отзывы</a>
       <a href="#prices" class="py-3 border-b border-line/60 text-muted hover:text-ink transition" data-mobile-link>Цены</a>
+      <a href="#faq" class="py-3 border-b border-line/60 text-muted hover:text-ink transition" data-mobile-link>FAQ</a>
       <a href="#contact" class="btn-tactile mt-4 inline-flex items-center justify-center gap-2 bg-accent hover:bg-orange-700 text-ink rounded-md px-5 py-3 text-[14px] font-semibold" data-mobile-link>
         Записаться на диагностику
       </a>
@@ -395,9 +448,11 @@
       <div class="aspect-[4/3] sm:aspect-[16/10] md:aspect-[21/9]">
         <!-- TODO[фото]: внешний Unsplash-хотлинк — НЕ вшит в файл, не покажется без интернета и может отвалиться. Заменить на локальное фото из папки. -->
         <img
+          id="hero-img"
           src="https://images.unsplash.com/photo-1627008119017-f89d9704a799?w=1600&q=85&auto=format&fit=crop"
           alt="Японский спортивный автомобиль"
-          class="absolute inset-0 w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+          class="absolute inset-0 w-full h-full object-cover will-change-transform transition-transform duration-[1400ms] ease-out group-hover:scale-[1.04]"
+          style="transform: scale(1.08) translate3d(0,0,0);"
           loading="eager"
           decoding="async" />
       </div>
@@ -461,19 +516,19 @@
   <div class="max-w-[1200px] mx-auto px-5 md:px-8 py-10 grid grid-cols-2 md:grid-cols-4 divide-x divide-line">
     <div class="px-2 md:px-6">
       <div class="text-[11px] uppercase tracking-widest text-dim mb-2">Ремонтов</div>
-      <div class="font-mono text-3xl md:text-4xl tabular-nums">3 400+</div>
+      <div class="font-mono text-3xl md:text-4xl tabular-nums" data-count="3400" data-suffix="+">0</div>
     </div>
     <div class="px-2 md:px-6">
       <div class="text-[11px] uppercase tracking-widest text-dim mb-2">Брендов</div>
-      <div class="font-mono text-3xl md:text-4xl tabular-nums">8</div>
+      <div class="font-mono text-3xl md:text-4xl tabular-nums" data-count="6">0</div>
     </div>
     <div class="px-2 md:px-6">
       <div class="text-[11px] uppercase tracking-widest text-dim mb-2">Возвращаемость</div>
-      <div class="font-mono text-3xl md:text-4xl tabular-nums">87%</div>
+      <div class="font-mono text-3xl md:text-4xl tabular-nums" data-count="87" data-suffix="%">0</div>
     </div>
     <div class="px-2 md:px-6">
       <div class="text-[11px] uppercase tracking-widest text-dim mb-2">Гарантия</div>
-      <div class="font-mono text-3xl md:text-4xl tabular-nums">12 мес</div>
+      <div class="font-mono text-3xl md:text-4xl tabular-nums" data-count="12" data-suffix=" мес">0</div>
     </div>
   </div>
 </section>
@@ -586,7 +641,7 @@
           Всё для японского<br/>двигателя и кузова.
         </h2>
       </div>
-      <p class="md:col-span-6 md:col-start-7 text-muted text-[16px] leading-relaxed self-end">
+      <p class="md:col-span-6 md:col-start-7 text-muted text-[16px] leading-relaxed self-start md:mt-[56px]">
         Берёмся за объёмные ремонты, которые универсальные сервисы не делают. Имеем оборудование под Toyota Tech-Stream, Honda HDS, Nissan Consult, Subaru SSM. Работаем только с японскими марками — это даёт скорость и точность диагностики.
       </p>
     </div>
@@ -656,6 +711,82 @@
   </div>
 </section>
 
+<!-- ============== NOT-DOING ============== -->
+<section id="not-doing" class="py-20 md:py-24 border-t border-line bg-base relative overflow-hidden">
+  <div class="absolute -top-32 -left-32 w-[500px] h-[500px] rounded-full bg-accentSoft blur-3xl pointer-events-none"></div>
+
+  <div class="relative max-w-[1200px] mx-auto px-5 md:px-8">
+    <div class="reveal grid md:grid-cols-12 gap-10">
+      <div class="md:col-span-5">
+        <div class="text-[11px] tracking-[0.22em] uppercase text-accent mb-3">Узкая специализация</div>
+        <h2 class="font-extrabold tracking-tightest leading-[0.95] text-[36px] md:text-[48px]">
+          Чего мы<br/><span class="text-accent">не делаем.</span>
+        </h2>
+        <p class="mt-6 text-muted text-[15px] leading-relaxed max-w-[36ch]">
+          Лучше честно сказать «не наше», чем взяться и сделать средне. Так клиент получает результат, а мы — фокус.
+        </p>
+      </div>
+
+      <ul class="md:col-span-7 grid sm:grid-cols-2 gap-3">
+        <li class="border border-line rounded-xl p-5 bg-surface/40 hover:border-line2 transition-colors">
+          <div class="flex items-start gap-3">
+            <svg class="text-accent shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div>
+              <div class="text-[14.5px] font-semibold mb-1">Не берём европейцев и американцев</div>
+              <div class="text-[13px] text-muted leading-relaxed">BMW, Mercedes, Audi, Ford — это про другой инструмент и склад. Подскажем профильный сервис.</div>
+            </div>
+          </div>
+        </li>
+        <li class="border border-line rounded-xl p-5 bg-surface/40 hover:border-line2 transition-colors">
+          <div class="flex items-start gap-3">
+            <svg class="text-accent shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div>
+              <div class="text-[14.5px] font-semibold mb-1">Не вешаем «попутные» работы</div>
+              <div class="text-[13px] text-muted leading-relaxed">Все обнаруженные проблемы согласовываем до того, как взяться. Без сюрпризов в чеке.</div>
+            </div>
+          </div>
+        </li>
+        <li class="border border-line rounded-xl p-5 bg-surface/40 hover:border-line2 transition-colors">
+          <div class="flex items-start gap-3">
+            <svg class="text-accent shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div>
+              <div class="text-[14.5px] font-semibold mb-1">Не работаем по КАСКО без направления</div>
+              <div class="text-[13px] text-muted leading-relaxed">Только по прямому согласованию со страховой — чтобы не подставить клиента с возмещением.</div>
+            </div>
+          </div>
+        </li>
+        <li class="border border-line rounded-xl p-5 bg-surface/40 hover:border-line2 transition-colors">
+          <div class="flex items-start gap-3">
+            <svg class="text-accent shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div>
+              <div class="text-[14.5px] font-semibold mb-1">Не выдаём авто без обкатки</div>
+              <div class="text-[13px] text-muted leading-relaxed">Перед возвратом — 20 км тест-драйва и повторное сканирование. Никаких ошибок в логах.</div>
+            </div>
+          </div>
+        </li>
+        <li class="border border-line rounded-xl p-5 bg-surface/40 hover:border-line2 transition-colors">
+          <div class="flex items-start gap-3">
+            <svg class="text-accent shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div>
+              <div class="text-[14.5px] font-semibold mb-1">Не делаем шиномонтаж</div>
+              <div class="text-[13px] text-muted leading-relaxed">Это отдельная инфраструктура. Развал-схождение — да, но только в составе ремонта подвески.</div>
+            </div>
+          </div>
+        </li>
+        <li class="border border-line rounded-xl p-5 bg-surface/40 hover:border-line2 transition-colors">
+          <div class="flex items-start gap-3">
+            <svg class="text-accent shrink-0 mt-0.5" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            <div>
+              <div class="text-[14.5px] font-semibold mb-1">Не работаем «на коленке»</div>
+              <div class="text-[13px] text-muted leading-relaxed">Каждая операция — на оборудованном посту с фиксацией. Никаких выездных ремонтов на парковке.</div>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- ============== PROCESS ============== -->
 <section id="process" class="py-24 md:py-28 border-t border-line bg-surface/30">
   <div class="max-w-[1200px] mx-auto px-5 md:px-8">
@@ -711,8 +842,14 @@
       </p>
     </div>
 
-    <!-- Все 3 кейса — локальные файлы (i.jpg, camry_after.jpg, xtrail_before/after, civic_before/after).
-         TODO[фото]: при запуске убедиться, что у клиентов получено согласие на публикацию фото их машин. -->
+    <!-- ВНИМАНИЕ для клиента: имена клиентов (Алексей Морозов / Дмитрий Соколов / Ирина Лебедева),
+         суммы (175к вместо 280к, и т.д.), длительности (9/14/11 дней) и цитаты — ПЛЕЙСХОЛДЕРЫ.
+         Перед публикацией заменить на:
+           1) Реальные имена 1-3 клиентов (с письменным согласием на публикацию фото и отзыва).
+           2) Реальные машины и фотографии до/после из архива сервиса.
+           3) Реальные цитаты из переписки / Telegram-канала.
+         Если согласия пока нет — оставить только фото без ФИО, или временно скрыть секцию.
+         TODO[фото]: проверить, что у клиентов получено согласие на публикацию фото их машин. -->
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
       <!-- Case 1 -->
       <figure class="reveal flex flex-col">
@@ -841,11 +978,20 @@
           Слова клиентов важнее слов о&nbsp;себе.
         </h2>
       </div>
-      <div class="md:col-span-3 md:col-start-10">
-        <div class="text-[11px] uppercase tracking-widest text-dim mb-2">Средний рейтинг</div>
-        <div class="font-mono text-4xl tabular-nums">4.97<span class="text-accent">/5</span></div>
-        <div class="text-[12px] text-muted mt-1">по 412 отзывам</div>
-      </div>
+      <!-- TODO[рейтинг]: подключить виджет Яндекс.Карт или 2ГИС с реальными отзывами. До этого — нейтральный блок без фейковых цифр. -->
+      <a href="https://yandex.ru/maps/?text=Дмитровское+шоссе+100с1+Москва" target="_blank" rel="noopener" class="md:col-span-3 md:col-start-10 group border border-line rounded-xl p-4 bg-base/40 hover:border-accent transition-colors block">
+        <div class="text-[10px] uppercase tracking-widest text-dim mb-2 font-mono">// Все отзывы</div>
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-md bg-accent/10 border border-accent/30 grid place-items-center shrink-0">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#c2410c"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+          </div>
+          <div class="leading-tight">
+            <div class="text-[14px] font-semibold">Читать на Яндексе</div>
+            <div class="text-[11px] text-muted mt-0.5">и 2ГИС, Google Maps</div>
+          </div>
+          <svg class="ml-auto text-muted group-hover:text-accent transition" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg>
+        </div>
+      </a>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -967,6 +1113,279 @@
       </table>
     </div>
     <p class="mt-4 text-[13px] text-muted">* Указана минимальная стоимость работ без запчастей. Точная смета — после диагностики.</p>
+  </div>
+</section>
+
+<!-- ============== CALCULATOR ============== -->
+<section id="calc" class="py-24 md:py-32">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+    <div class="reveal mb-10 grid md:grid-cols-12 gap-8 items-end">
+      <div class="md:col-span-6">
+        <div class="text-[11px] tracking-[0.22em] uppercase text-accent mb-3">Оценка</div>
+        <h2 class="font-extrabold tracking-tightest leading-[0.95] text-[36px] md:text-[52px]">
+          Прикиньте стоимость<br/>за 10 секунд.
+        </h2>
+      </div>
+      <p class="md:col-span-5 md:col-start-8 text-muted text-[15px] leading-relaxed">
+        Грубая вилка по типовым работам без диагностики. Точная цена — после осмотра, никаких сюрпризов в итоговом чеке.
+      </p>
+    </div>
+
+    <div class="reveal grid md:grid-cols-12 gap-5">
+      <!-- Конструктор -->
+      <div class="md:col-span-7 bg-surface/40 border border-line rounded-2xl p-6 md:p-8">
+        <!-- Марка -->
+        <div class="mb-7">
+          <div class="flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-dim mb-3 font-mono">
+            <span class="text-accent">01</span>
+            <span>Марка авто</span>
+          </div>
+          <div class="flex flex-wrap gap-2" data-calc-group="brand">
+            <label class="calc-chip is-active"><input type="radio" name="brand" value="1.0" checked>Toyota</label>
+            <label class="calc-chip"><input type="radio" name="brand" value="1.0">Honda</label>
+            <label class="calc-chip"><input type="radio" name="brand" value="1.05">Nissan</label>
+            <label class="calc-chip"><input type="radio" name="brand" value="1.05">Mazda</label>
+            <label class="calc-chip"><input type="radio" name="brand" value="1.15">Subaru</label>
+            <label class="calc-chip"><input type="radio" name="brand" value="1.15">Mitsubishi</label>
+          </div>
+        </div>
+
+        <!-- Услуга -->
+        <div class="mb-7">
+          <div class="flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-dim mb-3 font-mono">
+            <span class="text-accent">02</span>
+            <span>Что нужно сделать</span>
+          </div>
+          <div class="flex flex-wrap gap-2" data-calc-group="service">
+            <label class="calc-chip is-active"><input type="radio" name="service" value="1500" data-label="Диагностика" checked>Диагностика</label>
+            <label class="calc-chip"><input type="radio" name="service" value="4500" data-label="ТО по регламенту">ТО</label>
+            <label class="calc-chip"><input type="radio" name="service" value="45000" data-label="Капремонт ДВС">Ремонт ДВС</label>
+            <label class="calc-chip"><input type="radio" name="service" value="12000" data-label="Кузов · элемент">Кузов</label>
+            <label class="calc-chip"><input type="radio" name="service" value="4500" data-label="Подвеска">Подвеска</label>
+            <label class="calc-chip"><input type="radio" name="service" value="2500" data-label="Электрика">Электрика</label>
+          </div>
+        </div>
+
+        <!-- Возраст -->
+        <div>
+          <div class="flex items-center gap-2 text-[11px] tracking-[0.18em] uppercase text-dim mb-3 font-mono">
+            <span class="text-accent">03</span>
+            <span>Год выпуска</span>
+          </div>
+          <div class="flex flex-wrap gap-2" data-calc-group="age">
+            <label class="calc-chip"><input type="radio" name="age" value="1.0">2021+</label>
+            <label class="calc-chip is-active"><input type="radio" name="age" value="1.0" checked>2016–2020</label>
+            <label class="calc-chip"><input type="radio" name="age" value="1.1">2011–2015</label>
+            <label class="calc-chip"><input type="radio" name="age" value="1.25">до 2010</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Результат -->
+      <div class="md:col-span-5 calc-result rounded-2xl border border-line bg-base p-6 md:p-8 flex flex-col">
+        <div class="text-[11px] tracking-[0.18em] uppercase text-dim mb-3 font-mono">// Предварительно</div>
+        <div class="text-[13px] text-muted mb-1" data-calc-summary>Toyota · Диагностика · 2016–2020</div>
+        <div class="mt-2 mb-1 flex items-baseline gap-2">
+          <span class="font-mono text-[44px] md:text-[56px] font-medium tabular-nums leading-none" data-calc-min>1 500</span>
+          <span class="text-[18px] text-muted font-mono">₽</span>
+        </div>
+        <div class="text-[13px] text-muted">— <span data-calc-max class="text-ink font-mono tabular-nums">2 400</span> ₽ в зависимости от состояния</div>
+
+        <div class="my-6 h-px bg-line"></div>
+
+        <ul class="space-y-2 text-[13px] text-muted flex-1">
+          <li class="flex items-start gap-2"><span class="text-accent mt-0.5">✓</span><span>Окончательная стоимость — после диагностики</span></li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-0.5">✓</span><span>Никаких «обнаружили попутно» в итоговом чеке</span></li>
+          <li class="flex items-start gap-2"><span class="text-accent mt-0.5">✓</span><span>Гарантия от 6 до 12 месяцев</span></li>
+        </ul>
+
+        <a href="#contact" data-calc-cta class="btn-tactile mt-6 inline-flex items-center justify-center gap-2 bg-accent hover:bg-orange-700 text-ink rounded-md px-5 py-3.5 text-[14px] font-semibold">
+          Записаться с этими параметрами
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============== FAQ ============== -->
+<section id="faq" class="py-24 md:py-32 border-t border-line bg-surface/30">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8 grid md:grid-cols-12 gap-12">
+    <div class="md:col-span-5 reveal">
+      <div class="text-[11px] tracking-[0.22em] uppercase text-accent mb-3">FAQ</div>
+      <h2 class="font-extrabold tracking-tightest leading-[0.95] text-[36px] md:text-[52px]">
+        Что чаще всего<br/>спрашивают.
+      </h2>
+      <p class="mt-6 text-muted text-[15px] leading-relaxed max-w-[40ch]">
+        Самое важное — кратко и без воды. Чего нет в списке — спросите по телефону, расскажем за минуту.
+      </p>
+      <div class="mt-8 hidden md:flex items-center gap-3 text-[13px] text-muted">
+        <a href="tel:+74951234567" class="text-accent font-semibold hover:underline">+7 (495) 123-45-67</a>
+        <span class="text-dim">·</span>
+        <a href="#contact" class="hover:text-ink transition">или оставьте заявку</a>
+      </div>
+    </div>
+
+    <div class="md:col-span-7 reveal space-y-3">
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Сколько занимает диагностика и платить ли за неё, если не будет ремонта?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Стандартная компьютерная диагностика — 30 минут, стоит 1 500 ₽. Если по итогу беретесь у нас на ремонт от 10 000 ₽ — диагностика в подарок. Заключение печатное, с кодами ошибок и фото-отчётом, можно увезти с собой.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Даёте подменное авто на время ремонта?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          На капитальный ремонт от 7 дней — да, бесплатно, у нас собственный парк из 4 машин (Camry, Corolla, RAV4, X-Trail). На короткие работы — нет, но даём такси до метро за наш счёт.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Гарантия 12 месяцев — действует, если уеду в другой город?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Да. Если в течение гарантийного срока в другом городе подтвердят, что проблема по нашей работе — оплачиваем повторный ремонт по чеку из любого сервиса. Условия — в заказ-наряде, без мелкого шрифта.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Можно привезти со своими запчастями?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Можно. В этом случае гарантия действует только на работу, не на запчасть. Если запчасть окажется заведомо некачественной — предупредим и предложим альтернативу с нашего склада.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Работаете с КАСКО и страховыми?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Только по прямому направлению от страховой (Ингосстрах, РЕСО, Альфа). Если страховщик готов оплатить — оформим документы, согласуем смету. Без направления — нет, чтобы не подставлять клиента.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Принимаете оплату картой и для юрлиц?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Карта (Visa/Mir), наличные, СБП. Для юрлиц — счёт-фактура и безналичный расчёт, ИП и ООО оба варианта. Кассовый чек выдаём по умолчанию.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Что, если после ремонта проблема вернётся?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Возвращайтесь в гарантийный период — ремонтируем повторно бесплатно. Если выясняется, что наша работа ни при чём (например, износ другого узла) — честно показываем и считаем как обычную диагностику.
+        </div>
+      </details>
+
+      <details class="faq-item border border-line rounded-xl bg-base/40 px-5 md:px-6">
+        <summary class="flex items-start justify-between gap-4 py-5">
+          <div class="text-[15px] md:text-[16px] font-semibold">Можно посмотреть свою машину в работе?</div>
+          <span class="faq-icon shrink-0 text-accent text-[22px] font-light leading-none mt-0.5">+</span>
+        </summary>
+        <div class="faq-body pb-5 pr-8 text-muted text-[14.5px] leading-relaxed">
+          Да, приезжайте. Для коротких работ — есть зона ожидания с кофе и Wi-Fi и обзорное окно в бокс. Для длинных — присылаем фото и короткое видео по этапам в Telegram.
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============== LOCATION ============== -->
+<section id="location" class="py-24 md:py-28 border-t border-line">
+  <div class="max-w-[1200px] mx-auto px-5 md:px-8">
+    <div class="reveal mb-10 grid md:grid-cols-12 gap-8 items-end">
+      <div class="md:col-span-6">
+        <div class="text-[11px] tracking-[0.22em] uppercase text-accent mb-3">Как добраться</div>
+        <h2 class="font-extrabold tracking-tightest leading-[0.95] text-[36px] md:text-[52px]">
+          Москва, Дмитровское.<br/>5 минут от метро.
+        </h2>
+      </div>
+      <p class="md:col-span-5 md:col-start-8 text-muted text-[15px] leading-relaxed">
+        Удобный заезд, бесплатная парковка, свой бокс с приёмкой. Кофе и Wi-Fi — пока ждёте. Для длинных работ организуем такси до метро за наш счёт.
+      </p>
+    </div>
+
+    <div class="reveal grid md:grid-cols-12 gap-5">
+      <!-- Карта -->
+      <div class="md:col-span-8 relative rounded-2xl overflow-hidden border border-line bg-surface aspect-[16/10] md:aspect-auto md:min-h-[420px]">
+        <!-- TODO[карта]: координаты ниже — заглушка района Дмитровского ш. Подставить реальные lat/lon сервиса -->
+        <iframe
+          src="https://www.openstreetmap.org/export/embed.html?bbox=37.540%2C55.870%2C37.580%2C55.890&layer=mapnik&marker=55.880%2C37.560"
+          class="absolute inset-0 w-full h-full"
+          style="filter: grayscale(0.4) contrast(1.05) brightness(0.85);"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Расположение сервиса Кайдзен Авто на карте"></iframe>
+        <!-- Подсветка границы -->
+        <div class="absolute inset-0 pointer-events-none rounded-2xl" style="box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06), inset 0 0 80px rgba(0,0,0,0.4);"></div>
+        <!-- Адрес-плашка поверх карты -->
+        <div class="absolute top-4 left-4 right-4 md:right-auto md:max-w-[280px] backdrop-blur-md bg-base/85 border border-line rounded-xl p-4">
+          <div class="text-[10px] tracking-[0.18em] uppercase text-dim mb-1.5 font-mono">// Сервис</div>
+          <div class="text-[15px] font-semibold leading-tight mb-2">Кайдзен Авто</div>
+          <div class="text-[13px] text-muted leading-relaxed">Москва, Дмитровское ш., 100с1</div>
+          <div class="mt-3 flex flex-wrap gap-2">
+            <a href="https://yandex.ru/maps/?text=Дмитровское+шоссе+100с1+Москва" target="_blank" rel="noopener" class="btn-tactile inline-flex items-center gap-1.5 text-[12px] font-semibold bg-accent hover:bg-orange-700 text-ink rounded-md px-3 py-1.5">
+              Маршрут
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="https://2gis.ru/moscow/search/Дмитровское%20шоссе%20100с1" target="_blank" rel="noopener" class="btn-tactile inline-flex items-center gap-1.5 text-[12px] font-semibold border border-line2 hover:border-ink text-ink rounded-md px-3 py-1.5">
+              2ГИС
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Схема проезда -->
+      <div class="md:col-span-4 grid grid-rows-3 gap-5">
+        <div class="border border-line rounded-2xl p-5 bg-surface/40">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-md bg-base border border-line2 grid place-items-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <div class="text-[13px] font-semibold">На авто</div>
+          </div>
+          <p class="text-[13px] text-muted leading-relaxed">С МКАД — съезд на Дмитровское ш. в сторону центра, 1,5 км. Заезд через арку справа после АЗС.</p>
+        </div>
+        <div class="border border-line rounded-2xl p-5 bg-surface/40">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-md bg-base border border-line2 grid place-items-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9z"/></svg>
+            </div>
+            <div class="text-[13px] font-semibold">На метро</div>
+          </div>
+          <p class="text-[13px] text-muted leading-relaxed">«Селигерская» — 5 минут пешком. От вестибюля по Дмитровскому ш. на север, заезд во двор 100с1.</p>
+        </div>
+        <div class="border border-line rounded-2xl p-5 bg-surface/40">
+          <div class="flex items-center gap-3 mb-2">
+            <div class="w-9 h-9 rounded-md bg-base border border-line2 grid place-items-center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-accent"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="text-[13px] font-semibold">Часы работы</div>
+          </div>
+          <p class="text-[13px] text-muted leading-relaxed">Пн-Сб: 09:00–21:00. Воскресенье — по предварительной записи.</p>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1112,6 +1531,18 @@
 
 </main>
 
+<!-- ============== STICKY MOBILE CTA ============== -->
+<div id="mobile-cta" class="mobile-cta" aria-hidden="true">
+  <a href="tel:+74951234567" class="cta-call btn-tactile">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13 1.05.37 2.07.7 3.05a2 2 0 0 1-.45 2.11L8.09 10.18a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.98.33 2 .57 3.05.7A2 2 0 0 1 22 16.92z"/></svg>
+    Позвонить
+  </a>
+  <a href="https://wa.me/74951234567" class="cta-wa btn-tactile">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413"/></svg>
+    WhatsApp
+  </a>
+</div>
+
 <!-- ============== FOOTER ============== -->
 <footer class="border-t border-line">
   <div class="max-w-[1200px] mx-auto px-5 md:px-8 py-10 md:py-14 grid md:grid-cols-12 gap-8 text-[14px]">
@@ -1181,6 +1612,163 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !menu.classList.contains('hidden')) setOpen(false);
     });
+  })();
+
+  // Sticky mobile CTA — показывается после скролла HERO, скрывается возле формы
+  (function () {
+    const cta = document.getElementById('mobile-cta');
+    const contact = document.getElementById('contact');
+    if (!cta || !contact) return;
+    let shown = false;
+    function update() {
+      if (window.innerWidth >= 768) {
+        cta.classList.remove('in');
+        cta.setAttribute('aria-hidden', 'true');
+        return;
+      }
+      const past = window.scrollY > window.innerHeight * 0.6;
+      const contactRect = contact.getBoundingClientRect();
+      const nearForm = contactRect.top < window.innerHeight * 0.85;
+      const show = past && !nearForm;
+      if (show !== shown) {
+        cta.classList.toggle('in', show);
+        cta.setAttribute('aria-hidden', show ? 'false' : 'true');
+        shown = show;
+      }
+    }
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => { update(); ticking = false; });
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
+  // Калькулятор предварительной оценки
+  (function () {
+    const root = document.getElementById('calc');
+    if (!root) return;
+    const groups = root.querySelectorAll('[data-calc-group]');
+    const summary = root.querySelector('[data-calc-summary]');
+    const minEl = root.querySelector('[data-calc-min]');
+    const maxEl = root.querySelector('[data-calc-max]');
+    const result = root.querySelector('.calc-result');
+    const ctaBtn = root.querySelector('[data-calc-cta]');
+    const contactSelect = document.querySelector('#lead-form select[name="service"]');
+    const contactCar = document.querySelector('#lead-form input[name="car"]');
+
+    function getVal(name, attr) {
+      const el = root.querySelector(`input[name="${name}"]:checked`);
+      if (!el) return { value: 0, label: '' };
+      return { value: parseFloat(el.value), label: el.dataset.label || el.parentElement.textContent.trim() };
+    }
+    function recalc() {
+      const brand = getVal('brand');
+      const service = getVal('service');
+      const age = getVal('age');
+      const min = Math.round(service.value * brand.value * age.value);
+      const max = Math.round(min * 1.6 / 100) * 100;
+      const fmt = (n) => n.toLocaleString('ru-RU').replace(/,/g, ' ');
+      minEl.textContent = fmt(min);
+      maxEl.textContent = fmt(max);
+      summary.textContent = `${brand.label} · ${service.label} · ${age.label}`;
+      result.classList.remove('in');
+      void result.offsetWidth; // restart animation
+      result.classList.add('in');
+    }
+
+    groups.forEach((group) => {
+      group.querySelectorAll('.calc-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          group.querySelectorAll('.calc-chip').forEach((c) => c.classList.remove('is-active'));
+          chip.classList.add('is-active');
+          const input = chip.querySelector('input');
+          if (input) input.checked = true;
+          recalc();
+        });
+      });
+    });
+
+    // CTA — переносим параметры в форму контакта
+    if (ctaBtn && contactSelect && contactCar) {
+      ctaBtn.addEventListener('click', () => {
+        const serviceMap = {
+          'Диагностика': 'diag',
+          'ТО по регламенту': 'to',
+          'Капремонт ДВС': 'engine',
+          'Кузов · элемент': 'body',
+          'Подвеска': 'suspension',
+          'Электрика': 'electric'
+        };
+        const brand = getVal('brand').label;
+        const age = getVal('age').label;
+        const serviceLabel = getVal('service').label;
+        const serviceCode = serviceMap[serviceLabel] || 'other';
+        contactSelect.value = serviceCode;
+        if (!contactCar.value) contactCar.value = `${brand}, ${age}`;
+      });
+    }
+  })();
+
+  // Параллакс HERO-фото (только на десктопе, респектит prefers-reduced-motion)
+  (function () {
+    const img = document.getElementById('hero-img');
+    if (!img) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+    const wrap = img.parentElement.parentElement;
+    let ticking = false;
+    function apply() {
+      const rect = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom < 0 || rect.top > vh) return;
+      const progress = Math.max(-1, Math.min(1, (rect.top + rect.height / 2 - vh / 2) / (vh / 2)));
+      const offset = progress * -30; // px
+      img.style.transform = `scale(1.08) translate3d(0, ${offset}px, 0)`;
+    }
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(() => { apply(); ticking = false; });
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', apply);
+    apply();
+  })();
+
+  // Counter animation для STATS BAND и других [data-count]
+  (function () {
+    const els = document.querySelectorAll('[data-count]');
+    if (!els.length) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
+    function animate(el) {
+      const target = parseInt(el.dataset.count, 10);
+      const suffix = el.dataset.suffix || '';
+      if (prefersReduced) {
+        el.textContent = fmt(target) + suffix;
+        return;
+      }
+      const duration = 1100;
+      const start = performance.now();
+      function tick(now) {
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = fmt(target * eased) + suffix;
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = fmt(target) + suffix;
+      }
+      requestAnimationFrame(tick);
+    }
+    const cio = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { animate(e.target); cio.unobserve(e.target); }
+      });
+    }, { threshold: 0.4 });
+    els.forEach((el) => cio.observe(el));
   })();
 
   // Reveal on scroll
